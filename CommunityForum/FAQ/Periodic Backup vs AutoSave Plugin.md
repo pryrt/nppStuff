@@ -110,11 +110,11 @@ It is highly recommend that you spend some time experimenting with how exactly N
 * [AutoSave Plugin](https://github.com/francostellari/NppPlugins) by Franco Stellari => maintained separately from Notepad++
 * [Recuva](https://www.google.com/search?q=recuva) => completely unaffiliated with Notepad++ or the Notepad++ Community Forum; listed as an example of [file recovery software for Windows](https://www.google.com/search?q=file+recovery+software+windows) with no guarantee or warranty, explicit or implied, by its listing in this FAQ
 
------ 
+------------------------------------------------------------------------------------------------------------------------------ 
 
 SECOND POST 
 
------
+------------------------------------------------------------------------------------------------------------------------------ 
 
 ### AutoSave Plugin v1.61 (For Historical Reference)
 
@@ -168,7 +168,12 @@ Only one of those two options can be active ⦿.
 `○ Save autorecover here`: If this option is active ⦿, you need to choose a directory when you enable this option; the default `$CDIR$\autorecover` doesn't seem to carry any meaning; choose a real directory.  When AutoSave is triggered, the plugin will create a file called `new #` (matching Notepad++'s naming scheme) in that folder; however, it still keeps the file that's shown in Notepad++ as a new/unsaved/unnamed file, so Notead++ and AutoSave Plugin both treat the file as "unsaved" and "unnamed".  This configuration doesn't reset Notepad++'s `new #` numbering, so new files created won't generally collide with the existing autorecover files.  When you close a `new #` tab without saving, the AutoSave plugin's autorecover file will still exist; however, the next time you create a new tab, if Notepad++ re-uses that number, then the new autorecover file will overwrite the old autorecover file of the same name.
 
 
------
+------------------------------------------------------------------------------------------------------------------------------ 
+
+Third Post
+
+------------------------------------------------------------------------------------------------------------------------------ 
+
 
 ### Corrupted Session
 
@@ -184,3 +189,23 @@ However, if you ever find that you open Notepad++ (especially after an update or
 
 → If it's now showing the right copy of your files, great!
 - If not, exit Notepad++, delete `session.xml`, and rename `session.xml--keep` back to `session.xml` .
+
+------------------------------------------------------------------------------------------------------------------------------ 
+
+Fourth Post (attribute to @xomx)
+
+------------------------------------------------------------------------------------------------------------------------------ 
+
+_derived from [issue #18633](https://github.com/notepad-plus-plus/notepad-plus-plus/issues/18633#issuecomment-6878196276)_
+
+### Recovery of Critical Lost Data
+
+Once you've instructed N++ to close its unsaved "new XXX" tab/doc, it obeyed and did so. Now you have to resort to a file undelete procedure. If your data is really important, you should take the following steps immediately:
+- stop using your PC right away (shut it down), since the Windows system marked the relevant space on your disk (where your closed file data in question resides) as free, so any other app or system process running can now accidentally overwrite that space with its own data
+- boot the PC from an external disk (e.g a special boot-USB/CD/DVD); or remove the system disk from the PC and mount it elsewhere
+- use specialized undelete SW like Recuva or UFSExplorer
+
+If you don't feel comfortable performing these steps yourself, ask someone with more experience for help, or contact a local company that specializes in recovering of the lost data.
+
+Or, if you use a portable N++ setup and it resides on a non-system disk (much lower probability of overwriting freed sectors on the disk), you can check these steps from within your currently running Windows session, your file data were previously stored by N++ in the `Notepad++ExeFolder\backup\`:
+[example recovery using Altap Salamander's Undelete plugin](https://community.notepad-plus-plus.org/post/99939)
