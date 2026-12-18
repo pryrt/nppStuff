@@ -17,8 +17,15 @@ INSTALLATION INSTRUCTIONS:
 from Npp import notepad, editor
 import re
 import unicodedata
+import weakref
+
+try:
+    editor4
+except NameError:
+    editor4 = notepad.createScintilla()
 
 class SearchIgnoreAccents():
+
     def __init__(self):
         self.strKeepSimpleSearch = ""
 
@@ -26,14 +33,19 @@ class SearchIgnoreAccents():
         thisSearchString = notepad.prompt("String to search for:", "Search Ignoring Accents Script", self.strKeepSimpleSearch)
         self.strKeepSimpleSearch = thisSearchString
 
-        def strip_accents(text):
-            normalized = unicodedata.normalize('NFD', text)
-            return "".join(c for c in normalized if unicodedata.category(c) != 'Mn')
-
-        strNormalized = strip_accents(self.strKeepSimpleSearch)
-        strBoostSearch = re.sub(r'(.)', r'(?=[[=\1=]])\\X', strNormalized)
-
+        #def strip_accents(text):
+        #    normalized = unicodedata.normalize('NFD', text)
+        #    return "".join(c for c in normalized if unicodedata.category(c) != 'Mn')
+        #
+        #strNormalized = strip_accents(self.strKeepSimpleSearch)
+        #strBoostSearch = re.sub(r'(.)', r'(?=[[=\1=]])\\X', strNormalized)
         # console.write(f"search = <<{thisSearchString}>> becomes <<{strNormalized}>> becomes <<{strBoostSearch}>>\n")
+
+        editor4.setText(self.strKeepSimpleSearch)
+        editor4.rereplace(r'(?=\X)(.)|(?!\X).', r'(?1\(\?=[[=$1=]]\)\\X)')
+        strBoostSearch = editor4.getText()
+        editor4.setText("")
+        #console.write(f"search = <<{thisSearchString}>> becomes <<{strBoostSearch}>> via hidden scintilla\n")
 
         def match_found(m):
             #console.write(f"boost => {m.span(0)}\n")
